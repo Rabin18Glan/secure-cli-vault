@@ -13,7 +13,6 @@ A production-grade password manager that stores your secrets in an encrypted fil
 - **AES-256-GCM Encryption** - Authenticated encryption with integrity verification
 - **Secure File Storage** - Binary format with salt, nonce, and ciphertext
 - **Memory Safety** - Automatic zeroing of sensitive data using `Zeroizing`
-- **SOLID Architecture** - Clean separation of concerns following functional SOLID principles
 
 ## 🛠️ Installation
 
@@ -80,7 +79,7 @@ cargo run -- -p /secure/location/my-vault.db init
 
 ---
 
-##  Complete Flow: How It Works
+<!-- ##  Complete Flow: How It Works
 
 ### **Scenario: Saving a Password**
 
@@ -159,21 +158,21 @@ AES-GCM Authentication Tag Mismatch
 Error: "Decryption failed"
     ↓
 Program exits (no data exposed)
-```
+``` -->
 
 ---
 
 ##  Security Guarantees
 
-| Layer | Protection | Implementation |
-|-------|------------|----------------|
-| **Password Storage** | Never stored anywhere | Only encrypted vault exists on disk |
-| **Brute Force** | Computationally expensive | Argon2id takes ~100ms per attempt |
-| **Rainbow Tables** | Unique key per save | Random salt generated each time |
-| **Pattern Analysis** | Ciphertext randomization | Random nonce prevents identical encryptions |
-| **Tampering Detection** | Authenticated encryption | AES-GCM fails if vault.db is modified |
-| **Memory Leaks** | Automatic zeroing | `Zeroizing` wipes secrets from RAM |
-| **Side Channels** | Constant-time operations | Crypto libraries use timing-safe comparisons |
+| Layer                   | Protection                  | Implementation                                    |
+|-------------------------|-----------------------------|---------------------------------------------------|
+| **Password Storage**    | Never stored anywhere       | Only encrypted vault exists on disk               |
+| **Brute Force**         | Computationally expensive   | Argon2id takes ~100ms per attempt                 |
+| **Rainbow Tables**      | Unique key per save         | Random salt generated each time                   |
+| **Pattern Analysis**    | Ciphertext randomization    | Random nonce prevents identical encryptions       |
+| **Tampering Detection** | Authenticated encryption    | AES-GCM fails if vault.db is modified             |
+| **Memory Leaks**        | Automatic zeroing           | `Zeroizing` wipes secrets from RAM                |
+| **Side Channels**       | Constant-time operations    | Crypto libraries use timing-safe comparisons      |
 
 ---
 
