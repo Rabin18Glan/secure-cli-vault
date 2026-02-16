@@ -97,7 +97,7 @@ impl App {
 
     fn prompt_password(&self, msg: &str) -> Result<Zeroizing<String>> {
         print!("{}", msg);
-        io::stdout().flush()?;
+        io::stdout().flush()?;          
         let password = read_password().context("Failed to read password")?;
         Ok(Zeroizing::new(password))
     }
