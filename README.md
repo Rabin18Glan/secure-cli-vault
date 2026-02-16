@@ -181,10 +181,11 @@ Program exits (no data exposed)
 ### **File Structure**
 ```
 src/
-├── main.rs       # Entry point, orchestration
-├── cli.rs        # Command-line interface (SRP)
-├── crypto.rs     # Cryptographic primitives (SRP)
-└── vault.rs      # Storage abstraction (SRP + OCP)
+├── main.rs       # Entry point
+├── app.rs        # Application Orchestration
+├── cli.rs        # Command-line interface 
+├── crypto.rs     # Cryptographic primitives 
+└── vault.rs      # Storage abstraction 
 ```
 
 
@@ -287,5 +288,4 @@ MIT License - Feel free to use this for learning and personal projects.
 ##  Acknowledgments
 
 Built as part of the "Rust Zero to Hero" learning journey, focusing on clean engineering principles and production-ready security practices.
-# secure-cli-vault
 # secure-cli-vault
